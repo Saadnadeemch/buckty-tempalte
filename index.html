@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buckty Never Lose That Video Again</title>
+<link rel="shortcut icon" href="https://i.ibb.co/RkWL5dxJ/Buckty-logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+
+
+/* ─── RESET ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #faf8f6;
+  --surface:   #ffffff;
+  --surface2:  #f7f4f1;
+  --surface3:  #f0ece7;
+  --border:    #e5ddd6;
+  --border2:   #cfc7be;
+  --text:      #1c1410;
+  --text2:     #5c4f44;
+  --muted:     #9e9088;
+  --accent:    #c0392b;
+  --accent-dk: #a93226;
+  --a-bg:      #fdf2f1;
+  --a-bd:      #f3d0cc;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: 64px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(250,248,246,0.93);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
+}
+
+.nav-btn:hover {
+  background: var(--accent-dk);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(192,57,43,0.2);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text2);
+  border-radius: 2px;
+  transition: all 0.28s;
+}
+
+/* mobile menu */
+.mob-nav {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0; right: 0;
+  background: rgba(250,248,246,0.97);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  padding: 18px 20px;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 199;
+}
+
+.mob-nav.open { display: flex; }
+
+.mob-nav a {
+  padding: 13px 15px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.18s, color 0.18s;
+}
+
+.mob-nav a:hover { background: var(--a-bg); color: var(--accent); }
+
+.mob-nav .mob-btn {
+  margin-top: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.mob-nav .mob-btn:hover { background: var(--accent-dk); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 144px 24px 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  color: var(--accent);
+  padding: 7px 18px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 84px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.024em;
+  max-width: 800px;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+h1 em { font-style: italic; color: var(--accent); }
+
+.hero-sub {
+  font-size: 16.5px;
+  color: var(--text2);
+  max-width: 490px;
+  line-height: 1.78;
+  margin-bottom: 48px;
+}
+
+/* ── email form ── */
+.email-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+
+.e-row {
+  display: flex;
+  width: 100%;
+  max-width: 448px;
+  border: 1.5px solid var(--border2);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+
+.e-row:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 2px 16px rgba(192,57,43,0.09);
+}
+
+.e-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 14px 17px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14.5px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.e-row input::placeholder { color: var(--muted); }
+
+.e-row button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 11px 20px;
+  margin: 5px;
+  border-radius: 7px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.18s, transform 0.18s;
+}
+
+.e-row button:hover { background: var(--accent-dk); transform: translateY(-1px); }
+
+.form-note { font-size: 12px; color: var(--muted); }
+
+.suc-msg {
+  display: none;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 500;
+  align-items: center;
+  gap: 7px;
+}
+
+/* platforms */
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 7px 15px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  cursor: default;
+}
+
+.pill:hover { border-color: var(--accent); color: var(--accent); background: var(--a-bg); }
+
+.pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+/* ─── STATS ─── */
+.stats {
+  max-width: 1072px;
+  margin: 0 auto;
+  padding: 0 24px 92px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 38px 30px;
+  text-align: center;
+}
+
+.stats .stat:first-child { border-radius: 14px 0 0 14px; }
+.stats .stat:last-child  { border-radius: 0 14px 14px 0; }
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 7px;
+}
+
+.stat-l {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ─── SHARED SECTION STYLES ─── */
+.s-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 13px;
+}
+
+.s-label::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 3.6vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 13px;
+  color: var(--text);
+}
+
+.s-sub {
+  color: var(--text2);
+  font-size: 15.5px;
+  line-height: 1.76;
+  max-width: 480px;
+}
+
+/* ─── HOW IT WORKS ─── */
+.how {
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 24px;
+}
+
+.how-inner { max-width: 1072px; margin: 0 auto; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+}
+
+.step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 40px 34px;
+  position: relative;
+  transition: background 0.22s;
+}
+
+.steps .step:first-child { border-radius: 14px 0 0 14px; }
+.steps .step:last-child  { border-radius: 0 14px 14px 0; }
+
+.step:hover { background: var(--a-bg); }
+
+.step-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 12px;
+}
+
+.step-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.step-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.74;
+}
+
+.s-arrow {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ─── FEATURES ─── */
+.features {
+  padding: 108px 24px;
+  max-width: 1072px;
+  margin: 0 auto;
+}
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 84px;
+  align-items: center;
+}
+
+/* phones */
+.phones {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  width: 148px;
+  height: 298px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 16px 44px rgba(0,0,0,0.085);
+}
+
+.phone:first-child { transform: rotate(-3deg) translateY(15px); }
+.phone:last-child  { transform: rotate(3deg) translateY(-15px); }
+
+.ph-notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 7px;
+  background: var(--border);
+  border-radius: 100px;
+  z-index: 2;
+}
+
+.ph-body {
+  width: 100%;
+  height: 100%;
+  background: var(--surface2);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 12px 12px;
+  gap: 6px;
+}
+
+.ph-hd {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 2px;
+}
+
+.ph-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 7px;
+}
+
+.ph-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  flex-shrink: 0;
+}
+
+.ph-ll { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+.ph-l {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.ph-l:last-child { width: 55%; }
+
+.ph-foot {
+  margin-top: auto;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  border-radius: 6px;
+  padding: 7px;
+  font-size: 7.5px;
+  color: var(--accent);
+  text-align: center;
+  font-weight: 600;
+}
+
+.ph-tag {
+  position: absolute;
+  bottom: 13px;
+  right: -9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 100px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(192,57,43,0.26);
+}
+
+/* dl screen */
+.ph-dl {
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.ph-dl-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph-dl-txt { text-align: center; }
+
+.ph-dl-txt b {
+  display: block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 3px;
+}
+
+.ph-dl-txt span {
+  font-size: 7.5px;
+  color: var(--muted);
+}
+
+.ph-prog {
+  width: 76%;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ph-bar {
+  width: 68%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* feature list */
+.feat-list {
+  list-style: none;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feat-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+.chk {
+  width: 21px;
+  height: 21px;
+  background: var(--a-bg);
+  border: 1px solid var(--a-bd);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--accent);
+  font-size: 9px;
+}
+
+/* ─── PRICING ─── */
+.pricing {
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 100px 24px;
+}
+
+.pricing-inner { max-width: 1072px; margin: 0 auto; }
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 64px;
+  max-width: 680px;
+}
+
+.plan {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 42px 36px;
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.plan:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.07);
+}
+
+.plan.featured {
+  border-color: var(--accent);
+  box-shadow: 0 4px 24px rgba(192,57,43,0.06);
+}
+
+.plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.p-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.p-amt {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.featured .p-amt { color: var(--accent); }
+
+.p-per { font-size: 15px; color: var(--muted); }
+
+.plan-desc {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.plan-div {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 22px;
+}
+
+.plan-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.plan-items li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--text2);
+}
+
+.pi-dot {
+  width: 17px;
+  height: 17px;
+  background: var(--a-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.plan-btn {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 13px;
+  text-align: center;
+  border-radius: 9px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--border2);
+  color: var(--text2);
+}
+
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--a-bg); }
+
+.btn-fill { background: var(--accent); color: #fff; }
+
+.btn-fill:hover {
+  background: var(--accent-dk);
+  box-shadow: 0 6px 20px rgba(192,57,43,0.2);
+  transform: translateY(-1px);
+}
+
+/* ─── FAQ ─── */
+.faq {
+  padding: 100px 24px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.faq-hd {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.faq-hd .s-label { justify-content: center; }
+.faq-hd .s-label::before { display: none; }
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.faq-item:hover  { border-color: var(--border2); }
+.faq-item.open   { border-color: var(--accent); }
+
+.faq-q {
+  padding: 19px 24px;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+  transition: color 0.18s;
+  letter-spacing: -0.005em;
+}
+
+.faq-item.open .faq-q { color: var(--accent); }
+
+.faq-ico {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--muted);
+  transition: all 0.24s;
+}
+
+.faq-item.open .faq-ico {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--a-bg);
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.34s ease, padding 0.34s ease;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.8;
+  padding: 0 24px;
+}
+
+.faq-item.open .faq-a {
+  max-height: 280px;
+  padding: 0 24px 20px;
+}
+
+/* ─── CTA ─── */
+.cta {
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  padding: 108px 24px 72px;
+  text-align: center;
+}
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4.5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+  margin-bottom: 15px;
+  color: var(--text);
+}
+
+.cta h2 em { font-style: italic; color: var(--accent); }
+
+.cta > p {
+  font-size: 15.5px;
+  color: var(--text2);
+  margin-bottom: 46px;
+}
+
+/* ─── FOOTER ─── */
+.foot {
+  border-top: 1px solid var(--border);
+  padding: 26px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1072px;
+  margin: 52px auto 0;
+}
+
+.foot-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.foot-links {
+  display: flex;
+  gap: 20px;
+}
+
+.foot-links a {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.foot-links a:hover { color: var(--accent); }
+
+.foot-copy { font-size: 12px; color: var(--muted); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.58s ease, transform 0.58s ease;
+}
+
+.reveal.d1 { transition-delay: 0.09s; }
+.reveal.d2 { transition-delay: 0.17s; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ─── RESPONSIVE ─── */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .feat-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .phones { order: -1; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  nav {
+    padding: 0 18px;
+    height: 58px;
+  }
+
+  .nav-links,
+  .nav-btn { display: none; }
+
+  .hamburger { display: flex; }
+
+  .mob-nav { top: 58px; }
+
+  h1 { font-size: clamp(32px, 9vw, 50px); }
+
+  .hero {
+    padding: 106px 18px 68px;
+  }
+
+  .hero-sub { font-size: 15px; }
+
+  /* stats stack */
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 0 18px 72px;
+  }
+
+  .stats .stat           { border-radius: 0 !important; }
+  .stats .stat:first-child { border-radius: 12px 12px 0 0 !important; }
+  .stats .stat:last-child  { border-radius: 0 0 12px 12px !important; }
+
+  /* steps stack */
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 52px;
+  }
+
+  .steps .step           { border-radius: 0 !important; }
+  .steps .step:first-child { border-radius: 12px 12px 0 0 !important; }
+  .steps .step:last-child  { border-radius: 0 0 12px 12px !important; }
+
+  .s-arrow { display: none; }
+
+  .features { padding: 68px 18px; }
+
+  .phone { width: 126px; height: 254px; }
+  .phones { gap: 10px; }
+
+  /* plans stack */
+  .plans {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 10px;
+    margin-top: 52px;
+  }
+
+  .plan { padding: 32px 24px; }
+
+  .faq { padding: 68px 18px; }
+
+  .cta { padding: 76px 18px 56px; }
+
+  .foot {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 24px 18px;
+    margin-top: 36px;
+  }
+
+  .foot-links { display: none; }
+}
+
+@media (max-width: 480px) {
+  .e-row {
+    flex-direction: column;
+    border-radius: 10px;
+  }
+
+  .e-row input { padding: 14px 15px; }
+
+  .e-row button {
+    width: calc(100% - 10px);
+    margin: 0 5px 5px;
+    padding: 12px;
+    border-radius: 7px;
+    text-align: center;
+  }
+
+  .platforms { gap: 6px; }
+  .pill { font-size: 11px; padding: 6px 12px; }
+
+  .hero-badge { font-size: 10px; padding: 6px 15px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="logo" href="#">Buckty</a>
+
+  <ul class="nav-links">
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+
+  <a href="#get-started" class="nav-btn">Get Started</a>
+
+  <button class="hamburger" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mob-nav">
+  <a href="#how"     onclick="closeMob()">How it Works</a>
+  <a href="#pricing" onclick="closeMob()">Pricing</a>
+  <a href="#faq"     onclick="closeMob()">FAQ</a>
+  <a href="#get-started" class="mob-btn" onclick="closeMob()">Get Started →</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+
+
+  <h1>Never lose that video <em>again</em> in your edits.</h1>
+
+  <p class="hero-sub">
+    Download any video or audio from over 1,800 platforms — directly to your device. Fast, clean, and built for creators who can't afford to lose content.
+  </p>
+
+  <div class="email-wrap" id="get-started">
+    <div class="e-row">
+      <input type="email" id="e1" placeholder="your@email.com" />
+      <button onclick="sub1()">Get Started →</button>
+    </div>
+    <p class="form-note">Free to join · No credit card required</p>
+    <p class="suc-msg" id="s1">✦ You're on the list. We'll be in touch.</p>
+  </div>
+
+  <div class="platforms">
+    <div class="pill"><div class="pill-dot"></div>YouTube</div>
+    <div class="pill"><div class="pill-dot"></div>Instagram</div>
+    <div class="pill"><div class="pill-dot"></div>TikTok</div>
+    <div class="pill"><div class="pill-dot"></div>Twitter / X</div>
+    <div class="pill"><div class="pill-dot"></div>Facebook</div>
+    <div class="pill"><div class="pill-dot"></div>1,800+ Platforms</div>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<div class="stats reveal">
+  <div class="stat">
+    <div class="stat-n">1,800+</div>
+    <div class="stat-l">Platforms Supported</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">4K</div>
+    <div class="stat-l">Max Quality on Pro</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">2.8s</div>
+    <div class="stat-l">Average Download Time</div>
+  </div>
+</div>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="reveal">
+      <p class="s-label">How it works</p>
+      <h2 class="s-title">Three steps. Done.</h2>
+      <p class="s-sub">No copy-pasting chaos, no complicated setup. Paste a link and the file is yours in seconds.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal" style="position:relative;">
+        <div class="step-icon">
+          <svg width="19" height="19" fill="none" stroke="var(--accent)" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </div>
+        <div class="step-num">— 01</div>
+        <div class="step-title">Find the content</div>
+        <div class="step-desc">Browsing YouTube, Instagram, TikTok, or any of 1,800+ platforms. You spot something great. You know you'll want it for your next project.</div>
+        <div class="s-arrow">→</div>
+      </div>
+
+      <div class="step reveal d1" style="position:relative;">
+        <div class="step-icon">
+          <svg width="19" height="19" fill="none" stroke="var(--accent)" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <div class="step-num">— 02</div>
+        <div class="step-title">Paste the link into Buckty</div>
+        <div class="step-desc">Open Buckty on web or mobile, paste the URL, and choose your quality. Works on any device — no complicated setup or accounts required.</div>
+        <div class="s-arrow">→</div>
+      </div>
+
+      <div class="step reveal d2">
+        <div class="step-icon">
+          <svg width="19" height="19" fill="none" stroke="var(--accent)" stroke-width="1.6" viewBox="0 0 24 24">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <div class="step-num">— 03</div>
+        <div class="step-title">It's on your device</div>
+        <div class="step-desc">Downloaded straight to your phone or computer in seconds. Ready to import into your editor the moment you need it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section class="features">
+  <div class="feat-grid">
+
+    <!-- phones -->
+    <div class="phones reveal">
+      <div class="phone">
+        <div class="ph-notch"></div>
+        <div class="ph-body">
+          <div class="ph-hd">Downloads</div>
+          <div class="ph-row">
+            <div class="ph-thumb"></div>
+            <div class="ph-ll"><div class="ph-l"></div><div class="ph-l"></div></div>
+          </div>
+          <div class="ph-row">
+            <div class="ph-thumb"></div>
+            <div class="ph-ll"><div class="ph-l"></div><div class="ph-l"></div></div>
+          </div>
+          <div class="ph-row">
+            <div class="ph-thumb"></div>
+            <div class="ph-ll"><div class="ph-l"></div><div class="ph-l"></div></div>
+          </div>
+          <div class="ph-foot">3 files saved to device ✦</div>
+        </div>
+        <div class="ph-tag">Saved!</div>
+      </div>
+
+      <div class="phone">
+        <div class="ph-notch"></div>
+        <div class="ph-body ph-dl">
+          <div class="ph-dl-icon">
+            <svg width="20" height="20" fill="none" stroke="var(--accent)" stroke-width="1.6" viewBox="0 0 24 24">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+              <polyline points="16 6 12 2 8 6"/>
+              <line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <div class="ph-dl-txt">
+            <b>Downloading…</b>
+            <span>Saving to your device</span>
+          </div>
+          <div class="ph-prog"><div class="ph-bar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- text -->
+    <div class="reveal d1">
+      <p class="s-label">The Platform</p>
+      <h2 class="s-title">Built for how creators actually work.</h2>
+      <p class="s-sub">Video editors and content creators can't pause inspiration. Buckty gives you one fast place to pull content from anywhere . It downloads straight to your device, ready to edit.</p>
+      <ul class="feat-list">
+        <li>
+          <div class="chk">✦</div>
+          Supports 1,800+ platforms including YouTube, Instagram, TikTok, X, Facebook, Vimeo and many more
+        </li>
+        <li>
+          <div class="chk">✦</div>
+          Downloads go directly to your device — no sign-in required on the source platform
+        </li>
+        <li>
+          <div class="chk">✦</div>
+          Works on web browser and mobile app — paste a link and it's done in under 3 seconds
+        </li>
+        <li>
+          <div class="chk">✦</div>
+          Unlimited downloads on every plan, always
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner reveal">
+    <p class="s-label">Pricing</p>
+    <h2 class="s-title">Free to start.<br/>Upgrade when you're ready.</h2>
+    <p class="s-sub" style="margin-top:12px;">720p downloads are free, forever. Upgrade when you need 4K quality, cloud storage, and faster speeds.</p>
+
+    <div class="plans">
+      <!-- free -->
+      <div class="plan">
+        <div class="p-row">
+          <div class="p-amt">$0</div>
+          <div class="p-per">/ forever</div>
+        </div>
+        <p class="plan-desc">Everything you need to get started. No card, no catch, no expiry.</p>
+        <div class="plan-div"></div>
+        <ul class="plan-items">
+          <li><div class="pi-dot">✓</div>Unlimited downloads</li>
+          <li><div class="pi-dot">✓</div>Up to 720p quality</li>
+          <li><div class="pi-dot">✓</div>1,800+ platforms supported</li>
+          <li><div class="pi-dot">✓</div>Web &amp; mobile app access</li>
+          <li><div class="pi-dot">✓</div>Downloads directly to your device</li>
+        </ul>
+        <a href="#get-started" class="plan-btn btn-ghost">Get started free</a>
+      </div>
+
+      <!-- pro -->
+      <div class="plan featured">
+        <div class="plan-badge">⚡ Pro</div>
+        <div class="p-row">
+          <div class="p-amt">$10</div>
+          <div class="p-per">/ month</div>
+        </div>
+        <p class="plan-desc">For creators who work with high-quality footage every single day.</p>
+        <div class="plan-div"></div>
+        <ul class="plan-items">
+          <li><div class="pi-dot">✓</div>Unlimited downloads</li>
+          <li><div class="pi-dot">✓</div>Up to 4K quality (where available)</li>
+          <li><div class="pi-dot">✓</div>30GB personal cloud storage</li>
+          <li><div class="pi-dot">✓</div>Priority &amp; faster downloads</li>
+          <li><div class="pi-dot">✓</div>Cloud drive with search &amp; filter</li>
+        </ul>
+        <a href="#get-started" class="plan-btn btn-fill">Join Waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq" id="faq">
+  <div class="faq-hd reveal">
+    <p class="s-label">FAQ</p>
+    <h2 class="s-title">Good questions.</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">Is the free plan actually free, or is there a catch?<div class="faq-ico">+</div></div>
+      <div class="faq-a">No catch. 720p downloads are free, permanently, with unlimited downloads included. We make money from the Pro plan — not from your data or attention.</div>
+    </div>
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">Where do the downloaded files go?<div class="faq-ico">+</div></div>
+      <div class="faq-a">On the Free plan, files download directly to your device — your phone's storage or your computer's downloads folder. On Pro, you also get 30GB of personal cloud storage so you can access your files from anywhere.</div>
+    </div>
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">How many platforms does Buckty support?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Over 1,800 platforms at launch — including YouTube, Instagram, TikTok, Twitter/X, Facebook, Vimeo, Dailymotion, SoundCloud, and hundreds more. We continue adding platforms based on what users need most.</div>
+    </div>
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">How do I download a video?<div class="faq-ico">+</div></div>
+      <div class="faq-a">Just copy the URL of any video or audio content, open Buckty on web or mobile, paste the link, choose your preferred quality, and hit download. No complicated setup — it works in seconds.</div>
+    </div>
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">Is there a limit on how many videos I can download?<div class="faq-ico">+</div></div>
+      <div class="faq-a">No limits at all. Both Free and Pro plans include unlimited downloads. The only difference is the quality cap (720p on Free vs. up to 4K on Pro) and cloud storage, which is only available on Pro.</div>
+    </div>
+    <div class="faq-item" onclick="faqOpen(this)">
+      <div class="faq-q">What happens when I hit 30GB on the Pro plan?<div class="faq-ico">+</div></div>
+      <div class="faq-a">We'll notify you before you reach the limit. You can delete old files to free up space, or we'll offer expanded storage options. We won't delete anything without warning you first.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta">
+  <h2>Grab it now.<br/><em>Find it forever.</em></h2>
+  <p>Join creators already using Buckty.</p>
+
+  <div class="email-wrap">
+    <div class="e-row" style="max-width:420px;margin:0 auto;">
+      <input type="email" id="e2" placeholder="your@email.com" />
+      <button onclick="sub2()">Join Waitlist →</button>
+    </div>
+    <p class="form-note">Free to join · No spam, ever.</p>
+    <p class="suc-msg" id="s2">✦ You're on the list. We'll be in touch.</p>
+  </div>
+
+  <div class="foot">
+    <div class="foot-logo">Buckty</div>
+    <div class="foot-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="foot-copy">© 2026 Buckty. All rights reserved.</div>
+  </div>
+</section>
+
+<script>
+  /* scroll reveal */
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  /* faq */
+  function faqOpen(item) {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+  /* mobile nav */
+  function toggleMob() { document.getElementById('mob-nav').classList.toggle('open'); }
+  function closeMob()  { document.getElementById('mob-nav').classList.remove('open'); }
+
+  /* email submit helpers */
+  const FORMSPREE = 'https://formspree.io/f/xkovvybo';
+
+  function valid(val) { return val.trim() && val.includes('@'); }
+
+  async function submitEmail(email, successId) {
+    try {
+      const res = await fetch(FORMSPREE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      if (res.ok) {
+        document.getElementById(successId).style.display = 'flex';
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      alert('Network error. Please check your connection.');
+    }
+  }
+
+  function sub1() {
+    const inp = document.getElementById('e1');
+    if (!valid(inp.value)) {
+      inp.style.outline = '2px solid var(--accent)';
+      setTimeout(() => inp.style.outline = '', 1200);
+      return;
+    }
+    submitEmail(inp.value, 's1');
+    inp.value = '';
+  }
+
+  function sub2() {
+    const inp = document.getElementById('e2');
+    if (!valid(inp.value)) return;
+    submitEmail(inp.value, 's2');
+    inp.value = '';
+  }
+
+  document.getElementById('e1').addEventListener('keydown', e => { if (e.key === 'Enter') sub1(); });
+  document.getElementById('e2').addEventListener('keydown', e => { if (e.key === 'Enter') sub2(); });
+
+  /* smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+
+
+</body>
+</html>
